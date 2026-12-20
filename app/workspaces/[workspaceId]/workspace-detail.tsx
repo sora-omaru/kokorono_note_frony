@@ -56,10 +56,10 @@ export default function WorkspaceDetail({
   return (
     <Screen
       title={
-        missing ? "Workspaceが見つかりません" : (workspace?.name ?? "Workspace")
+        missing ? "themeが見つかりません" : (workspace?.name ?? "theme")
       }
       breadcrumbs={[
-        { label: "Workspace一覧", href: "/workspaces" },
+        { label: "theme一覧", href: "/workspaces" },
         { label: missing ? "見つかりません" : (workspace?.name ?? "詳細") },
       ]}
     >
@@ -68,13 +68,13 @@ export default function WorkspaceDetail({
           <ErrorState
             message={
               missing
-                ? "削除されたか、このWorkspaceに参加していない可能性があります。"
+                ? "削除されたか、このthemeに参加していない可能性があります。"
                 : error.message
             }
             onRetry={missing ? undefined : retry}
           />
           <Link href="/workspaces" className="btn btn-secondary">
-            Workspace一覧へ戻る
+            theme一覧へ戻る
           </Link>
         </>
       ) : !workspace ? (
@@ -83,17 +83,17 @@ export default function WorkspaceDetail({
         <>
           <details className="panel">
             <summary className="cursor-pointer font-semibold text-slate-900">
-              Workspaceの管理
+              themeの管理
             </summary>
             <section
               className="mt-5 border-t border-red-200 pt-5"
               aria-labelledby="workspace-delete"
             >
               <h2 id="workspace-delete" className="font-semibold text-slate-900">
-                Workspaceの削除
+                themeの削除
               </h2>
               <p className="mt-3 text-sm leading-7 text-slate-600">
-                削除すると、配下の出来事（Event）、メモ（Category）、メモ（Note）、招待コードもすべて削除されます。参加者全員がアクセスできなくなります。
+                削除すると、配下のtopic、detailとdetailの本文、招待コードもすべて削除されます。参加者全員がアクセスできなくなります。
               </p>
               {deleteError && (
                 <p role="alert" className="mt-4 leading-7 text-red-800">
@@ -106,7 +106,7 @@ export default function WorkspaceDetail({
                 disabled={deleting}
                 onClick={remove}
               >
-                {deleting ? "削除中…" : "このWorkspaceを削除"}
+                {deleting ? "削除中…" : "このthemeを削除"}
               </button>
             </section>
           </details>
@@ -118,14 +118,14 @@ export default function WorkspaceDetail({
               id="workspace-about"
               className="text-lg font-semibold text-slate-900"
             >
-              このWorkspaceについて
+              このthemeについて
             </h2>
             <p className="mt-3 leading-7 text-slate-600">
-              旅行やイベントの注意点、持ち物、次回へのメモなどを、参加者と共有するための場所です。参加者はみんな同じように記録を編集できます。
+              旅行やイベントの注意点、持ち物、次回へのdetailなどを、参加者と共有するための場所です。参加者はみんな同じように記録を編集できます。
             </p>
           </section>
           <EntryCollection
-            label="出来事"
+            label="topic"
             apiPath={`/api/workspaces/${workspaceId}/events`}
             hrefBase={`/workspaces/${workspaceId}/events`}
           />

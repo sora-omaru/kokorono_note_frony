@@ -51,7 +51,7 @@ async function handle(request: NextRequest, { params }: Context) {
       catch { throw new ApiError(400, "入力内容を確認してください"); }
       const value = data?.[target.field];
       if (typeof value !== "string" || !value.trim() || value.length > target.limit) {
-        throw new ApiError(400, `${target.field === "name" ? "名称" : "メモ本文"}を1〜${target.limit}文字で入力してください`);
+        throw new ApiError(400, `${target.field === "name" ? "名称" : "detail本文"}を1〜${target.limit}文字で入力してください`);
       }
       body = { [target.field]: value.trim() };
     }

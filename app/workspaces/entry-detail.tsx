@@ -13,7 +13,7 @@ function EntryStatus({ error, retry }: { error: BrowserApiError | null; retry: (
   return <Screen title={error?.status === 404 ? "記録が見つかりません" : "記録を読み込み中"}>
     {error ? <>
       <ErrorState message={error.status === 404 ? "削除されたか、この記録にアクセスできない可能性があります。" : error.message} onRetry={error.status === 404 ? undefined : retry} />
-      <Link href="/workspaces" className="btn btn-secondary">Workspace一覧へ戻る</Link>
+      <Link href="/workspaces" className="btn btn-secondary">theme一覧へ戻る</Link>
     </> : <LoadingState />}
   </Screen>;
 }
@@ -27,14 +27,14 @@ export function EventDetail({ workspaceId, eventId }: { workspaceId: string; eve
   const parentHref = `/workspaces/${workspaceId}`;
   const href = `${parentHref}/events/${eventId}`;
   return <Screen title={event.data.name} breadcrumbs={[
-    { label: "Workspace一覧", href: "/workspaces" }, { label: workspace.data.name, href: parentHref }, { label: event.data.name },
+    { label: "theme一覧", href: "/workspaces" }, { label: workspace.data.name, href: parentHref }, { label: event.data.name },
   ]}>
     <details className="panel">
-      <summary className="cursor-pointer font-semibold text-slate-900">出来事の管理</summary>
+      <summary className="cursor-pointer font-semibold text-slate-900">topicの管理</summary>
       <div className="mt-5 space-y-4">
-        <RenameEntry apiPath={apiPath} label="出来事" name={event.data.name}
+        <RenameEntry apiPath={apiPath} label="topic" name={event.data.name}
           onSaved={(name) => event.setData((current) => current && { ...current, name })} />
-        <DeleteEntry apiPath={apiPath} label="出来事" name={event.data.name} parentHref={parentHref} childrenLabel="メモ・メモ" />
+        <DeleteEntry apiPath={apiPath} label="topic" name={event.data.name} parentHref={parentHref} childrenLabel="detail・detail" />
       </div>
     </details>
     <CategoryList apiPath={`${apiPath}/categories`} eventHref={href} />

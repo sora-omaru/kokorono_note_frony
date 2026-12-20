@@ -8,7 +8,7 @@ import { ErrorState, LoadingState, Screen, WorkspaceActions } from "../component
 
 export default function WorkspaceList() {
   const { data: workspaces, error, retry } = useApiResource<Workspace[]>("/api/workspaces");
-  return <Screen title="参加しているWorkspace" description="大切なことを、ひとりでも、みんなでも。記録をまとめる場所を選びましょう。">
+  return <Screen title="参加しているtheme" description="大切なことを、ひとりでも、みんなでも。記録をまとめる場所を選びましょう。">
     <WorkspaceActions />
     {error ? <ErrorState message={error.message} onRetry={retry} /> : workspaces === null ? <LoadingState /> :
       workspaces.length === 0 ? <section className="panel py-10 text-center">
@@ -19,7 +19,7 @@ export default function WorkspaceList() {
           height={186}
           className="mx-auto mb-5 h-auto w-36 sm:w-44"
         />
-        <h2 className="text-lg font-semibold text-slate-900">まだWorkspaceがありません</h2>
+        <h2 className="text-lg font-semibold text-slate-900">まだthemeがありません</h2>
         <p className="mt-3 leading-7 text-slate-600">新しく作成するか、招待コードで参加して記録を始めましょう。</p>
       </section> : <ul className="space-y-3">{workspaces.map((workspace) =>
         <li key={workspace.id} className="panel flex flex-wrap items-center justify-between gap-3">

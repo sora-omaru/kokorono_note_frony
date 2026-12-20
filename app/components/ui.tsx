@@ -35,7 +35,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
 
 export function WorkspaceActions() {
   return <div className="flex flex-wrap gap-3">
-    <Link href="/workspaces/new" className="btn btn-primary">新しいWorkspaceを作成</Link>
+    <Link href="/workspaces/new" className="btn btn-primary">新しいthemeを作成</Link>
     <Link href="/workspaces/join" className="btn btn-secondary">招待コードで参加</Link>
   </div>;
 }

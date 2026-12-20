@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: { default: "心のノート", template: "%s | 心のノート" },
-  description: "旅行や日々の出来事で気づいたことを記録し、家族や友人と共有する心のノート。",
+  description: "旅行や日々のtopicで気づいたことを記録し、家族や友人と共有する心のノート。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="site-header bg-white">
           <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-4 py-5 sm:px-6">
             <Link href="/" className="site-brand rounded">心のノート</Link>
-            <nav aria-label="メインメニュー"><Link href="/workspaces" className="site-nav-link">Workspace一覧</Link></nav>
+            <nav aria-label="メインメニュー"><Link href="/workspaces" className="site-nav-link">theme一覧</Link></nav>
           </div>
         </header>
         <div id="main-content" tabIndex={-1} className="flex flex-1 flex-col">{children}</div>

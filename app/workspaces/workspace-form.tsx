@@ -9,7 +9,7 @@ import { Screen } from "../components/ui";
 
 export default function WorkspaceForm({ mode }: { mode: "create" | "join" }) {
   const joining = mode === "join";
-  const title = joining ? "招待コードで参加" : "新しいWorkspaceを作成";
+  const title = joining ? "招待コードで参加" : "新しいthemeを作成";
   const router = useRouter();
   const busy = useRef(false);
   const [value, setValue] = useState("");
@@ -21,7 +21,7 @@ export default function WorkspaceForm({ mode }: { mode: "create" | "join" }) {
     if (busy.current) return;
     const normalized = value.trim();
     if (joining ? !/^[A-Z0-9]{6}$/.test(normalized) : !normalized || value.length > 100) {
-      setError(joining ? "英大文字と数字6文字の招待コードを入力してください。" : "Workspace名を1〜100文字で入力してください。");
+      setError(joining ? "英大文字と数字6文字の招待コードを入力してください。" : "theme名を1〜100文字で入力してください。");
       return;
     }
     busy.current = true;
@@ -32,7 +32,7 @@ export default function WorkspaceForm({ mode }: { mode: "create" | "join" }) {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify(joining ? { code: normalized } : { name: normalized }),
       });
-      if (!isWorkspaceId(workspace.id)) throw new Error("保存先を確認できませんでした。Workspace一覧を確認してください。");
+      if (!isWorkspaceId(workspace.id)) throw new Error("保存先を確認できませんでした。theme一覧を確認してください。");
       setValue("");
       router.replace(`/workspaces/${workspace.id}`);
     } catch (error) {
@@ -45,10 +45,10 @@ export default function WorkspaceForm({ mode }: { mode: "create" | "join" }) {
 
   return <Screen title={title}
     description={joining ? "招待した方から受け取った6文字のコードを入力してください。" : "家族や友人と記録をまとめる場所に、名前をつけましょう。"}
-    breadcrumbs={[{ label: "Workspace一覧", href: "/workspaces" }, { label: title }]}>
+    breadcrumbs={[{ label: "theme一覧", href: "/workspaces" }, { label: title }]}>
     <form onSubmit={submit} className="panel space-y-6" aria-busy={pending}>
       <div>
-        <label htmlFor="workspace-value" className="block font-medium text-slate-900">{joining ? "招待コード" : "Workspace名"}</label>
+        <label htmlFor="workspace-value" className="block font-medium text-slate-900">{joining ? "招待コード" : "theme名"}</label>
         <p id="workspace-help" className="mt-2 text-sm leading-6 text-slate-600">
           {joining ? "英大文字と数字の6文字。有効期限は発行から30分です。" : "100文字以内で入力してください。例：家族の心のノート"}
         </p>

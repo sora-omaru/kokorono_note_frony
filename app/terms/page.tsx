@@ -14,13 +14,13 @@ export default function TermsPage() {
     <Screen title="利用規約" description="心のノートを利用する際の条件を定めます。">
       <section className={sectionClass}>
         <h2 className={headingClass}>サービスの利用</h2>
-        <p>心のノートは、出来事に関する記録を作成し、Workspaceに参加する人と共有・編集するサービスです。利用にはGoogleアカウントでのログインが必要です。利用者は本規約に従ってサービスを利用してください。</p>
+        <p>心のノートは、topicに関する記録を作成し、themeに参加する人と共有・編集するサービスです。利用にはGoogleアカウントでのログインが必要です。利用者は本規約に従ってサービスを利用してください。</p>
       </section>
 
       <section className={sectionClass}>
         <h2 className={headingClass}>記録と共有</h2>
         <p>利用者は、自分が記録する内容について責任を負います。他人の権利やプライバシーを侵害する情報を、必要な許可なく登録しないでください。</p>
-        <p>Workspaceの参加者は、共有された記録を閲覧・編集できます。招待コードは参加させたい相手にのみ共有し、共有する情報の内容を参加者間で確認してください。記録を削除すると復元できない場合があります。</p>
+        <p>themeの参加者は、共有された記録を閲覧・編集できます。招待コードは参加させたい相手にのみ共有し、共有する情報の内容を参加者間で確認してください。記録を削除すると復元できない場合があります。</p>
       </section>
 
       <section className={sectionClass}>
@@ -28,7 +28,7 @@ export default function TermsPage() {
         <p>次の行為を禁止します。</p>
         <ul className="list-disc space-y-1 pl-6">
           <li>法令に違反する行為、または他人の権利・プライバシーを侵害する行為</li>
-          <li>他人になりすまして利用する行為、または許可なく他人のWorkspaceへアクセスする行為</li>
+          <li>他人になりすまして利用する行為、または許可なく他人のthemeへアクセスする行為</li>
           <li>招待コードや認証情報を不正に取得・使用する行為</li>
           <li>サービスの運用を妨げる行為、または不正な方法でシステムへアクセスする行為</li>
         </ul>

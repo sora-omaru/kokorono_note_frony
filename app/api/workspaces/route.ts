@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
     try { data = await request.json(); }
     catch { throw new ApiError(400, "入力内容を確認してください"); }
     if (typeof data?.name !== "string" || !data.name.trim() || data.name.length > 100) {
-      throw new ApiError(400, "Workspace名を1〜100文字で入力してください");
+      throw new ApiError(400, "theme名を1〜100文字で入力してください");
     }
     const workspace = await api.call<Workspace>("/api/v1/workspaces", {
       method: "POST", body: { name: data.name.trim() },
