@@ -12,6 +12,7 @@ import {
 import { GET, POST } from "../app/api/workspaces/route";
 import { GET as callback } from "../app/oauth/callback/route";
 import { GET as login } from "../app/auth/login/route";
+import { POST as devLogin } from "../app/auth/dev-login/route";
 import { GET as getWorkspace, DELETE as deleteWorkspace } from "../app/api/workspaces/[workspaceId]/route";
 import { POST as joinWorkspace } from "../app/api/workspaces/join/route";
 
@@ -117,6 +118,59 @@ test("login starts an OAuth flow; callback binds it to this browser", async () =
     );
   }
   assert.equal(fetchMock.mock.callCount(), 1);
+});
+
+test("local development login is gated and uses the normal token exchange", async () => {
+  const previousNodeEnv = process.env.NODE_ENV;
+  const previousEnabled = process.env.LOCAL_DEV_LOGIN_ENABLED;
+  Reflect.set(process.env, "NODE_ENV", "development");
+  try {
+    const request = (origin = "http://localhost:3000", host = "localhost") =>
+      new NextRequest(`http://${host}:3000/auth/dev-login`, {
+        method: "POST",
+        headers: { Origin: origin },
+      });
+    const fetchMock = mock.method(globalThis, "fetch", async (url: string, init: RequestInit) => {
+      assert.equal(init.cache, "no-store");
+      if (url.endsWith("/auth/csrf")) {
+        return response(
+          { headerName: "X-CSRF-TOKEN", token: "csrf-token" },
+          "JSESSIONID=backend-session; HttpOnly",
+        );
+      }
+      if (url.endsWith("/auth/dev-login")) {
+        assert.equal(init.method, "POST");
+        assert.equal(new Headers(init.headers).get("X-CSRF-TOKEN"), "csrf-token");
+        assert.equal(new Headers(init.headers).get("Cookie"), "JSESSIONID=backend-session");
+        return response({ code: "single-use-code" });
+      }
+      assert.ok(url.endsWith("/auth/token"));
+      assert.equal(init.body, JSON.stringify({ code: "single-use-code" }));
+      return response({ accessToken: "jwt" }, "refreshToken=new-refresh; HttpOnly");
+    });
+
+    process.env.LOCAL_DEV_LOGIN_ENABLED = "false";
+    assert.equal((await devLogin(request())).status, 404);
+    process.env.LOCAL_DEV_LOGIN_ENABLED = "true";
+    Reflect.set(process.env, "NODE_ENV", "production");
+    assert.equal((await devLogin(request())).status, 404);
+    Reflect.set(process.env, "NODE_ENV", "development");
+    assert.equal((await devLogin(request("http://foreign.test"))).status, 403);
+    assert.equal((await devLogin(request("http://127.0.0.1:3000", "127.0.0.1"))).status, 403);
+    assert.equal(fetchMock.mock.callCount(), 0);
+
+    const result = await devLogin(request());
+    assert.equal(result.status, 303);
+    assert.equal(new URL(result.headers.get("location")!).pathname, "/workspaces");
+    assert.equal(result.headers.get("cache-control"), "private, no-store");
+    assert.equal(openSession(result.cookies.get(SESSION_COOKIE)?.value)?.refreshToken, "new-refresh");
+    assert.equal(fetchMock.mock.callCount(), 3);
+  } finally {
+    if (previousNodeEnv === undefined) Reflect.deleteProperty(process.env, "NODE_ENV");
+    else Reflect.set(process.env, "NODE_ENV", previousNodeEnv);
+    if (previousEnabled === undefined) delete process.env.LOCAL_DEV_LOGIN_ENABLED;
+    else process.env.LOCAL_DEV_LOGIN_ENABLED = previousEnabled;
+  }
 });
 
 test("invalid or reused code goes back to login without session tokens", async () => {

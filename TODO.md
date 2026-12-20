@@ -228,3 +228,9 @@ Account削除は別途設計とし、リアルタイム同期や将来向けの�
 
 - バックエンドにJava 21/Maven→Java 21 JREのマルチステージDockerfileと`.dockerignore`を追加した。prodプロファイルでRenderの`PORT`とHTTPS転送ヘッダーに対応した。
 - ローカルで`docker build`が成功し、完成イメージのJava 21 JRE起動を確認。ローカルDBを使うバックエンドテスト82件も成功した。RenderへのデプロイとSupabaseへの接続は未実施。
+
+## ローカル専用開発ログイン（2026-12-20）
+
+- Google認証なしでローカル画面を確認するため、開発ログインを追加した。APIの`local`プロファイルと明示的な`LOCAL_DEV_LOGIN_ENABLED=true`、フロントの開発モードと同じ設定が必要。
+- API・フロント・PostgreSQLはループバックで待ち受ける。開発アカウントは専用で、確認用Workspaceはローカルで作成する。
+- フロントのlint・テストとWebpackビルド、バックエンド全87件のテスト、ローカルAPIへのログインと一覧取得を確認した。通常のTurbopackビルドは環境のポート制限で未完了。

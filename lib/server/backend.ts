@@ -125,6 +125,33 @@ export async function exchangeCode(code: string): Promise<Session> {
   );
 }
 
+export async function exchangeLocalDevLogin(): Promise<Session> {
+  const csrfResponse = await request("/auth/csrf");
+  if (!csrfResponse.ok) throw statusError(csrfResponse.status);
+  const backendSession = cookieFrom(csrfResponse, "JSESSIONID");
+  const csrfData = await json<{ headerName: string; token: string }>(csrfResponse);
+  if (
+    csrfData.headerName !== "X-CSRF-TOKEN" ||
+    typeof csrfData.token !== "string" ||
+    !csrfData.token ||
+    !backendSession
+  ) {
+    throw new ApiError(502, "CSRF情報を取得できませんでした");
+  }
+  const loginResponse = await request("/auth/dev-login", {
+    method: "POST",
+    headers: {
+      [csrfData.headerName]: csrfData.token,
+      Cookie: `JSESSIONID=${backendSession}`,
+    },
+  });
+  if (!loginResponse.ok) throw statusError(loginResponse.status);
+  const data = await json<{ code: string }>(loginResponse);
+  if (typeof data.code !== "string" || !data.code)
+    throw new ApiError(502, "認証コードを取得できませんでした");
+  return exchangeCode(data.code);
+}
+
 async function csrf(session: Session) {
   const response = await request("/auth/csrf", {
     headers: session.backendSession
