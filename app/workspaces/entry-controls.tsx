@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 import { browserApi, type WorkspaceApiPath } from "../../lib/api";
 
 export function EntryForm({ label, initialValue = "", multiline = false, submitLabel,
-  resetAfterSave = false, onSubmit, onCancel }: {
+  resetAfterSave = false, hideLabel = false, compact = false, onSubmit, onCancel }: {
   label: string; initialValue?: string; multiline?: boolean; submitLabel: string;
-  resetAfterSave?: boolean; onSubmit: (value: string) => Promise<void>; onCancel?: () => void;
+  resetAfterSave?: boolean; hideLabel?: boolean; compact?: boolean; onSubmit: (value: string) => Promise<void>; onCancel?: () => void;
 }) {
   const id = useId();
   const limit = multiline ? 255 : 100;
@@ -44,16 +44,16 @@ export function EntryForm({ label, initialValue = "", multiline = false, submitL
   }
 
   const field = {
-    id, name: multiline ? "content" : "name", className: "field mt-2", value,
+    id, name: multiline ? "content" : "name", className: hideLabel ? "field" : "field mt-2", value,
     required: true, maxLength: limit, disabled: pending,
     "aria-describedby": error ? `${id}-help ${id}-error` : `${id}-help`,
     "aria-invalid": !!error,
     onChange: (event: { target: { value: string } }) => { setDraft({ initialValue, value: event.target.value }); setError(""); setSaved(false); },
   };
-  return <form onSubmit={submit} aria-busy={pending} className="space-y-4">
+  return <form onSubmit={submit} aria-busy={pending} className={compact ? "space-y-2" : "space-y-4"}>
     <div>
-      <label htmlFor={id} className="block font-medium text-slate-900">{label}</label>
-      {multiline ? <textarea {...field} rows={4} /> : <input {...field} type="text" autoComplete="off" />}
+      <label htmlFor={id} className={hideLabel ? "sr-only" : "block font-medium text-slate-900"}>{label}</label>
+      {multiline ? <textarea {...field} className={`${field.className}${compact ? " !py-1 sm:!py-2" : ""}`} rows={compact ? 2 : 4} /> : <input {...field} type="text" autoComplete="off" />}
       <p id={`${id}-help`} className="mt-2 text-right text-sm text-slate-500">{value.length} / {limit}文字</p>
     </div>
     {error && <p id={`${id}-error`} role="alert" className="leading-7 text-red-800">{error}</p>}

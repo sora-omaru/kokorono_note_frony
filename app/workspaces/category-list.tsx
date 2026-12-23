@@ -20,7 +20,7 @@ function CategoryRow({ category, apiPath, eventHref, onRenamed, onDeleted }: {
     {visited && <div className="mt-6 space-y-6">
       <NoteList apiPath={`${apiPath}/notes`} />
       <details className="panel">
-        <summary className="cursor-pointer font-semibold text-slate-900">detailの管理</summary>
+        <summary className="cursor-pointer font-semibold text-slate-900 [overflow-wrap:anywhere]">「{category.name}」の管理</summary>
         <div className="mt-5 space-y-4">
           <RenameEntry apiPath={apiPath} label="detail" name={category.name} onSaved={onRenamed} />
           <DeleteEntry apiPath={apiPath} label="detail" name={category.name} parentHref={eventHref}
@@ -43,9 +43,9 @@ export default function CategoryList({ apiPath, eventHref }: { apiPath: Workspac
           onRenamed={(name) => setData((current) => current?.map((item) => item.id === category.id ? { ...item, name } : item) ?? null)}
           onDeleted={() => setData((current) => current?.filter((item) => item.id !== category.id) ?? null)} />
       </li>)}</ul>}
-    {error?.status !== 404 && <div className="panel">
-      <h3 className="mb-5 font-semibold text-slate-900">detailを追加</h3>
-      <EntryForm label="detailの名前" submitLabel="追加する" resetAfterSave onSubmit={async (name) => {
+    {error?.status !== 404 && <div className="panel !py-3 sm:!py-4">
+      <h3 className="mb-3 font-semibold text-slate-900">detailを追加</h3>
+      <EntryForm label="detailの名前" hideLabel compact submitLabel="追加する" resetAfterSave onSubmit={async (name) => {
         const created = await browserApi<CategoryItem>(apiPath, {
           method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name }),
         });

@@ -81,9 +81,28 @@ export default function WorkspaceDetail({
         <LoadingState />
       ) : (
         <>
+          <Link href={`/workspaces/${workspaceId}/invites`} className="btn btn-primary">
+            招待コードを発行・再発行
+          </Link>
+          <section className="panel" aria-labelledby="workspace-about">
+            <h2
+              id="workspace-about"
+              className="text-lg font-semibold text-slate-900"
+            >
+              このthemeについて
+            </h2>
+            <p className="mt-3 leading-7 text-slate-600">
+              旅行やイベントの注意点、持ち物、次回へのdetailなどを、参加者と共有するための場所です。参加者はみんな同じように記録を編集できます。
+            </p>
+          </section>
+          <EntryCollection
+            label="topic"
+            apiPath={`/api/workspaces/${workspaceId}/events`}
+            hrefBase={`/workspaces/${workspaceId}/events`}
+          />
           <details className="panel">
-            <summary className="cursor-pointer font-semibold text-slate-900">
-              themeの管理
+            <summary className="cursor-pointer font-semibold text-slate-900 [overflow-wrap:anywhere]">
+              「{workspace.name}」の管理
             </summary>
             <section
               className="mt-5 border-t border-red-200 pt-5"
@@ -110,25 +129,6 @@ export default function WorkspaceDetail({
               </button>
             </section>
           </details>
-          <Link href={`/workspaces/${workspaceId}/invites`} className="btn btn-primary">
-            招待コードを発行・再発行
-          </Link>
-          <section className="panel" aria-labelledby="workspace-about">
-            <h2
-              id="workspace-about"
-              className="text-lg font-semibold text-slate-900"
-            >
-              このthemeについて
-            </h2>
-            <p className="mt-3 leading-7 text-slate-600">
-              旅行やイベントの注意点、持ち物、次回へのdetailなどを、参加者と共有するための場所です。参加者はみんな同じように記録を編集できます。
-            </p>
-          </section>
-          <EntryCollection
-            label="topic"
-            apiPath={`/api/workspaces/${workspaceId}/events`}
-            hrefBase={`/workspaces/${workspaceId}/events`}
-          />
         </>
       )}
     </Screen>

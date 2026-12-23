@@ -31,7 +31,7 @@ export function EventDetail({ workspaceId, eventId }: { workspaceId: string; eve
   ]}>
     <CategoryList apiPath={`${apiPath}/categories`} eventHref={href} />
     <details className="panel">
-      <summary className="cursor-pointer font-semibold text-slate-900">topicの管理</summary>
+      <summary className="cursor-pointer font-semibold text-slate-900 [overflow-wrap:anywhere]">「{event.data.name}」の管理</summary>
       <div className="mt-5 space-y-4">
         <RenameEntry apiPath={apiPath} label="topic" name={event.data.name}
           onSaved={(name) => event.setData((current) => current && { ...current, name })} />

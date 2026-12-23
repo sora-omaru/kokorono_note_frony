@@ -23,9 +23,9 @@ export default function EntryCollection({ apiPath, hrefBase, label }: {
             <span aria-hidden="true" className="shrink-0 text-slate-500">→</span>
           </Link>
         </li>)}</ul>}
-    {error?.status !== 404 && <div className="panel">
-      <h3 className="mb-5 font-semibold text-slate-900">{label}を追加</h3>
-      <EntryForm label={`${label}の名前`} submitLabel="追加する" resetAfterSave onSubmit={async (name) => {
+    {error?.status !== 404 && <div className="panel !py-3 sm:!py-4">
+      <h3 className="mb-3 font-semibold text-slate-900">{label}を追加</h3>
+      <EntryForm label={`${label}の名前`} hideLabel compact submitLabel="追加する" resetAfterSave onSubmit={async (name) => {
         const entry = await browserApi<EventItem>(apiPath, {
           method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name }),
         });
