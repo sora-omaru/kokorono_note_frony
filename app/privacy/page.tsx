@@ -26,7 +26,7 @@ export default function PrivacyPage() {
       <section className={sectionClass}>
         <h2 className={headingClass}>保存方法</h2>
         <p>アカウント情報と利用者が作成した記録は、バックエンドを通じてデータベースに保存します。認証に必要な情報はHttpOnly Cookieで扱い、フロントエンドの認証Cookieには暗号化して保存します。バックエンドではRefresh Tokenそのものではなく、そのハッシュ値を保存します。GoogleのRefresh Tokenは保存しません。</p>
-        <p>themeを削除すると、その中のtopic、detailとdetailの本文、招待と参加情報も削除されます。現時点でアカウント自体を削除する画面はありません。</p>
+        <p>themeを削除すると、その中のtopic、detailと本文、招待と参加情報も削除されます。現時点でアカウント自体を削除する画面はありません。</p>
       </section>
 
       <section className={sectionClass}>

@@ -8,7 +8,7 @@ export function useApiResource<T>(path: WorkspaceApiPath) {
   const [error, setError] = useState<BrowserApiError | null>(null);
   const [attempt, setAttempt] = useState(0);
 
-  // Activityで画面が再表示された場合も再取得し、作成・削除前の一覧を残さない。
+  // Activityで画面が再表示された場合も再取得し、作成・削除前を残さない。
   useEffect(() => {
     let active = true;
     browserApi<T>(path).then(

@@ -93,7 +93,7 @@ export default function WorkspaceDetail({
                 themeの削除
               </h2>
               <p className="mt-3 text-sm leading-7 text-slate-600">
-                削除すると、配下のtopic、detailとdetailの本文、招待コードもすべて削除されます。参加者全員がアクセスできなくなります。
+                削除すると、配下のtopic、detailと本文、招待コードもすべて削除されます。参加者全員がアクセスできなくなります。
               </p>
               {deleteError && (
                 <p role="alert" className="mt-4 leading-7 text-red-800">

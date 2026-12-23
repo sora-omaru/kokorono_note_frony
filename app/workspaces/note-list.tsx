@@ -16,7 +16,7 @@ function NoteRow({ note, index, apiPath, onSaved, onDeleted }: {
   const [error, setError] = useState("");
   const busy = useRef(false);
   async function remove() {
-    if (busy.current || !window.confirm(`detail ${index + 1}を削除しますか？\nこの操作は取り消せません。`)) return;
+    if (busy.current || !window.confirm(`本文 ${index + 1}を削除しますか？\nこの操作は取り消せません。`)) return;
     busy.current = true;
     setDeleting(true);
     setError("");
@@ -24,8 +24,8 @@ function NoteRow({ note, index, apiPath, onSaved, onDeleted }: {
     catch (error) { setError(error instanceof Error ? error.message : "削除に失敗しました。"); }
     finally { busy.current = false; setDeleting(false); }
   }
-  return <article className="panel" aria-label={`detail ${index + 1}`}>
-    {editing ? <EntryForm label="detailの本文" multiline initialValue={note.content} submitLabel="detailを保存"
+  return <article className="panel" aria-label={`本文 ${index + 1}`}>
+    {editing ? <EntryForm label="本文" multiline initialValue={note.content} submitLabel="本文を保存"
       onCancel={() => setEditing(false)} onSubmit={async (content) => {
         const updated = await browserApi<NoteItem>(apiPath, {
           method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content }),
@@ -39,9 +39,9 @@ function NoteRow({ note, index, apiPath, onSaved, onDeleted }: {
         <details className="max-w-full">
           <summary className="btn btn-secondary cursor-pointer">削除操作 <span className="ml-2" aria-hidden="true">▾</span></summary>
           <div className="mt-3 rounded-lg border border-red-200 p-4">
-            <p className="text-sm leading-6 text-slate-600">detail {index + 1}を削除します。取り消すことはできません。</p>
+            <p className="text-sm leading-6 text-slate-600">本文 {index + 1}を削除します。取り消すことはできません。</p>
             {error && <p role="alert" className="mt-3 text-red-800">{error}</p>}
-            <button type="button" className="btn btn-danger mt-3" disabled={deleting} onClick={remove}>{deleting ? "削除中…" : "このdetailを削除"}</button>
+            <button type="button" className="btn btn-danger mt-3" disabled={deleting} onClick={remove}>{deleting ? "削除中…" : "この本文を削除"}</button>
           </div>
         </details>
       </div>
@@ -51,18 +51,18 @@ function NoteRow({ note, index, apiPath, onSaved, onDeleted }: {
 
 export default function NoteList({ apiPath }: { apiPath: WorkspaceApiPath }) {
   const { data: notes, error, refresh, setData } = useApiResource<NoteItem[]>(apiPath);
-  return <section className="space-y-4" aria-label="detailの一覧と追加">
-    <h2 className="text-xl font-semibold text-slate-900">detailの一覧</h2>
+  return <section className="space-y-4" aria-label="本文">
+    <h2 className="text-xl font-semibold text-slate-900">本文</h2>
     <p className="text-sm leading-6 text-slate-600">追加した順に表示します。編集しても順番は変わりません。</p>
     {error && <ErrorState message={error.message} onRetry={refresh} />}
     {!notes ? !error && <LoadingState /> :
-      notes.length === 0 ? <p className="panel leading-7 text-slate-600">まだdetailがありません。次に活かしたいことを書き留めましょう。</p> :
+      notes.length === 0 ? <p className="panel leading-7 text-slate-600">まだ本文がありません。次に活かしたいことを書き留めましょう。</p> :
         <div className="space-y-3">{notes.map((note, index) => <NoteRow key={note.id} note={note} index={index}
           apiPath={`${apiPath}/${note.id}`} onSaved={(updated) => setData((current) => current?.map((item) => item.id === updated.id ? updated : item) ?? null)}
           onDeleted={() => setData((current) => current?.filter((item) => item.id !== note.id) ?? null)} />)}</div>}
     {error?.status !== 404 && <div className="panel">
-      <h3 className="mb-5 font-semibold text-slate-900">detailを追加</h3>
-      <EntryForm label="新しいdetailの本文" multiline submitLabel="追加する" resetAfterSave onSubmit={async (content) => {
+      <h3 className="mb-5 font-semibold text-slate-900">本文を追加</h3>
+      <EntryForm label="本文" multiline submitLabel="追加する" resetAfterSave onSubmit={async (content) => {
         const created = await browserApi<NoteItem>(apiPath, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ content }) });
         setData((current) => [...(current ?? []).filter((note) => note.id !== created.id), created]);
         // 行をunmountせず、ほかのメモの編集中の下書きを残して一覧を再取得する。

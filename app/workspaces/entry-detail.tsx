@@ -29,15 +29,15 @@ export function EventDetail({ workspaceId, eventId }: { workspaceId: string; eve
   return <Screen title={event.data.name} breadcrumbs={[
     { label: "theme一覧", href: "/workspaces" }, { label: workspace.data.name, href: parentHref }, { label: event.data.name },
   ]}>
+    <CategoryList apiPath={`${apiPath}/categories`} eventHref={href} />
     <details className="panel">
       <summary className="cursor-pointer font-semibold text-slate-900">topicの管理</summary>
       <div className="mt-5 space-y-4">
         <RenameEntry apiPath={apiPath} label="topic" name={event.data.name}
           onSaved={(name) => event.setData((current) => current && { ...current, name })} />
-        <DeleteEntry apiPath={apiPath} label="topic" name={event.data.name} parentHref={parentHref} childrenLabel="detail・detail" />
+        <DeleteEntry apiPath={apiPath} label="topic" name={event.data.name} parentHref={parentHref} childrenLabel="detail・本文" />
       </div>
     </details>
-    <CategoryList apiPath={`${apiPath}/categories`} eventHref={href} />
   </Screen>;
 }
 

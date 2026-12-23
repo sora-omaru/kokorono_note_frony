@@ -24,7 +24,7 @@ function CategoryRow({ category, apiPath, eventHref, onRenamed, onDeleted }: {
         <div className="mt-5 space-y-4">
           <RenameEntry apiPath={apiPath} label="detail" name={category.name} onSaved={onRenamed} />
           <DeleteEntry apiPath={apiPath} label="detail" name={category.name} parentHref={eventHref}
-            childrenLabel="detail" onDeleted={onDeleted} />
+            childrenLabel="本文" onDeleted={onDeleted} />
         </div>
       </details>
     </div>}
@@ -33,8 +33,8 @@ function CategoryRow({ category, apiPath, eventHref, onRenamed, onDeleted }: {
 
 export default function CategoryList({ apiPath, eventHref }: { apiPath: WorkspaceApiPath; eventHref: string }) {
   const { data: categories, error, refresh, setData } = useApiResource<CategoryItem[]>(apiPath);
-  return <section className="space-y-4" aria-label="detailの一覧と追加">
-    <h2 className="text-xl font-semibold text-slate-900">detailの一覧</h2>
+  return <section className="space-y-4" aria-label="detail">
+    <h2 className="text-xl font-semibold text-slate-900">detail</h2>
     {error && <ErrorState message={error.message} onRetry={refresh} />}
     {!categories ? !error && <LoadingState /> : categories.length === 0 ?
       <p className="panel leading-7 text-slate-600">まだdetailがありません。下のフォームから追加しましょう。</p> :

@@ -13,8 +13,8 @@ export default function EntryCollection({ apiPath, hrefBase, label }: {
 }) {
   const { data: entries, error, retry } = useApiResource<EventItem[]>(apiPath);
   const router = useRouter();
-  return <section className="space-y-4" aria-label={`${label}の一覧と追加`}>
-    <h2 className="text-xl font-semibold text-slate-900">{label}の一覧</h2>
+  return <section className="space-y-4" aria-label={label}>
+    <h2 className="text-xl font-semibold text-slate-900">{label}</h2>
     {error ? <ErrorState message={error.message} onRetry={retry} /> : !entries ? <LoadingState /> :
       entries.length === 0 ? <p className="panel leading-7 text-slate-600">まだ{label}がありません。下のフォームから追加しましょう。</p> :
         <ul className="space-y-3">{entries.map((entry) => <li key={entry.id}>
